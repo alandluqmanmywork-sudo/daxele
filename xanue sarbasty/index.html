@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Restaurant Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-page">
+    <!-- Language & Currency Selector -->
+    <div class="lang-currency-selector">
+        <select id="languageSelect" onchange="setLanguage(this.value)" class="selector">
+            <option value="en">English</option>
+            <option value="ku">کوردی</option>
+            <option value="ar">العربية</option>
+        </select>
+        <select id="currencySelect" onchange="setCurrency(this.value)" class="selector">
+            <option value="USD">$ USD</option>
+            <option value="IQD">د.ع IQD</option>
+            <option value="EUR">€ EUR</option>
+            <option value="AED">د.إ AED</option>
+            <option value="SAR">﷼ SAR</option>
+            <option value="KWD">د.ك KWD</option>
+            <option value="JOD">د.ا JOD</option>
+            <option value="GBP">£ GBP</option>
+            <option value="SYP">£ SYP</option>
+            <option value="LBP">£ LBP</option>
+        </select>
+    </div>
+    
+    <div class="login-container">
+        <div class="login-box">
+            <h1 id="loginTitle" data-i18n="loginTitle">Restaurant Management</h1>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <input type="text" id="username" data-i18n-placeholder="username" placeholder="Username" required class="input-field">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" data-i18n-placeholder="password" placeholder="Password" required class="input-field">
+                    <a href="#" class="forgot-password" data-i18n="forgotPassword">Forget Password?</a>
+                </div>
+                <button type="submit" class="login-button" data-i18n="login">Login</button>
+            </form>
+            <div id="loginError" class="error-message" style="display:none;"></div>
+        </div>
+    </div>
+    <script src="js/languages.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

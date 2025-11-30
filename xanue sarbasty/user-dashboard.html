@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Restaurant Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-title" id="myOrdersTitle" data-i18n="myOrders">My Orders</div>
+            <div class="nav-menu">
+                <select id="languageSelect" onchange="setLanguage(this.value)" class="lang-selector">
+                    <option value="en">English</option>
+                    <option value="ku">کوردی</option>
+                    <option value="ar">العربية</option>
+                </select>
+                <select id="currencySelect" onchange="setCurrency(this.value)" class="lang-selector">
+                    <option value="USD">$ USD</option>
+                    <option value="IQD">د.ع IQD</option>
+                    <option value="EUR">€ EUR</option>
+                    <option value="AED">د.إ AED</option>
+                    <option value="SAR">﷼ SAR</option>
+                    <option value="KWD">د.ك KWD</option>
+                    <option value="JOD">د.ا JOD</option>
+                    <option value="GBP">£ GBP</option>
+                </select>
+                <span id="userDisplay" class="user-info"></span>
+                <button class="logout-btn" onclick="logout()" data-i18n="logout">Logout</button>
+            </div>
+        </nav>
+
+        <div class="user-dashboard">
+            <div class="user-header">
+                <h2 id="userName">User Name</h2>
+                <div class="profile-icon">👤</div>
+            </div>
+
+            <!-- Add New Order Form -->
+            <div class="add-order-section">
+                <h3 data-i18n="addNewOrder">Add New Order</h3>
+                <form id="addOrderForm" class="add-order-form">
+                    <div class="form-group-order">
+                        <input type="text" id="itemName" data-i18n-placeholder="itemName" placeholder="Item Name" required>
+                    </div>
+                    <div class="form-group-order">
+                        <input type="date" id="orderDate" required>
+                    </div>
+                    <div class="form-group-order">
+                        <input type="number" id="orderAmount" data-i18n-placeholder="amount" placeholder="Amount ($)" step="0.01" required>
+                    </div>
+                    <button type="submit" class="submit-order-btn" data-i18n="addNewOrder">Add Order</button>
+                </form>
+                <div id="orderMessage" class="order-message" style="display:none;"></div>
+            </div>
+
+            <!-- Order History -->
+            <div class="orders-table">
+                <h3 data-i18n="yourOrders">Your Orders</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-i18n="date">Date</th>
+                            <th data-i18n="itemName">Item Name</th>
+                            <th data-i18n="amount">Amount</th>
+                            <th data-i18n="status">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userOrders">
+                        <!-- Orders will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="user-footer">
+            <button class="home-btn" onclick="window.location.href='index.html'" data-i18n="home">Home</button>
+        </footer>
+    </div>
+
+    <script src="js/languages.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/user-dashboard.js"></script>
+</body>
+</html>
